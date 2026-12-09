@@ -8,13 +8,28 @@
 import SwiftUI
 
 struct PartyInputView: View {
+    var count: Int = 1
+    
     var body: some View {
         VStack{
             HeaderView(title: "Pizza Party Planner") {
                 //Back Button Action goes here
             }
-           
+            
             VStack{
+                //stepper view
+                VStack{
+                    //Who's coming
+                    HStack{
+                        Text("Who's Coming?")
+                            .font(AppTheme.Typography.screenTitle)
+                        Spacer()
+                    }
+                    
+                    GuestCountRow(guestImage: "🙍", guestType: "Adults", count: count)
+                    GuestCountRow(guestImage: "🎈", guestType: "Kids", count: count)
+                }
+                
                 Spacer()
             }
             .cardStyle()
@@ -25,5 +40,5 @@ struct PartyInputView: View {
 }
 
 #Preview {
-    PartyInputView()
+    PartyInputView(count: 1)
 }
