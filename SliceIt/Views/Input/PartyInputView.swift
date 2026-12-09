@@ -9,6 +9,7 @@ import SwiftUI
 
 struct PartyInputView: View {
     var count: Int = 1
+    @State var appetiteLevel: AppetiteLevel = .average
     
     var body: some View {
         VStack{
@@ -29,8 +30,18 @@ struct PartyInputView: View {
                     GuestCountRow(guestImage: "🙍", guestType: "Adults", count: count)
                     GuestCountRow(guestImage: "🎈", guestType: "Kids", count: count)
                 }
+                Divider()
+                
+                //Appetite Level
+                AppetiteSegmentedView(appetiteLevel: $appetiteLevel)
+                Divider()
+                
+                
+                
                 
                 Spacer()
+                
+                
             }
             .cardStyle()
         }
@@ -40,5 +51,5 @@ struct PartyInputView: View {
 }
 
 #Preview {
-    PartyInputView(count: 1)
+    PartyInputView(count: 1, appetiteLevel: AppetiteLevel.average)
 }
