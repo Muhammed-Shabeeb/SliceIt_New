@@ -10,6 +10,7 @@ import SwiftUI
 struct PartyInputView: View {
     var count: Int = 1
     @State var appetiteLevel: AppetiteLevel = .average
+    @State var addExtraSlice: Bool = false
     
     var body: some View {
         VStack{
@@ -35,12 +36,11 @@ struct PartyInputView: View {
                 //Appetite Level
                 AppetiteSegmentedView(appetiteLevel: $appetiteLevel)
                 Divider()
-                
-                
-                
+            
+                //Extra Details
+                ExtraDetailView(addExtraSlice: $addExtraSlice)
                 
                 Spacer()
-                
                 
             }
             .cardStyle()
